@@ -1,4 +1,4 @@
-# Week 13: Functions - Comprehensive Review and Practice
+# Week 12: Functions - Comprehensive Review and Practice
 
 ## Overview
 This week is dedicated to reviewing, consolidating, and practicing all the function concepts covered in Weeks 10-12. Through hands-on exercises, programming assignments, and collaborative problem-solving, students will strengthen their understanding and gain confidence in writing effective functions.
