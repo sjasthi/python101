@@ -1,7 +1,7 @@
 # Week 10: Function Arguments - Positional, Keyword, and Optional Arguments
 
 ## Overview
-This week builds upon Week 10's introduction to functions by diving deeper into how arguments are passed to functions. Students will learn about formal vs actual arguments, positional arguments, keyword arguments, and how to use default values to make functions more flexible.
+This week builds upon Week 9's introduction to functions by diving deeper into how arguments are passed to functions. Students will learn about formal vs actual arguments, positional arguments, keyword arguments, and how to use default values to make functions more flexible.
 
 ## Learning Objectives
 By the end of this week, students will be able to:
