@@ -1,4 +1,4 @@
-# Week 11: Function Arguments - Positional, Keyword, and Optional Arguments
+# Week 10: Function Arguments - Positional, Keyword, and Optional Arguments
 
 ## Overview
 This week builds upon Week 10's introduction to functions by diving deeper into how arguments are passed to functions. Students will learn about formal vs actual arguments, positional arguments, keyword arguments, and how to use default values to make functions more flexible.
@@ -61,11 +61,11 @@ By the end of this week, students will be able to:
 ### Interactive Playbook
 🎮 [Play with Positional, Keyword and Optional Arguments](https://github.com/sjasthi/python101/blob/main/Quizzes/05_2_functions_positional_keyword_optional_playbook_quiz.html)
 
-### Quiz 11 (10 points; due today)
+### Quiz 10 (10 points)
 📝 Take the Quiz and submit the screenshot of your final score  
 [Quiz 11 - Functions: Positional, Keyword, and Optional Arguments](https://github.com/sjasthi/python101/blob/main/Quizzes/05_2_functions_positional_keyword_optional_playbook_quiz.html)
 
-### Lab 11 (10 points; due 22 Nov)
+### Lab 10 (10 points)
 🔬 [Lab 11 - Function Arguments Experimentation](https://github.com/sjasthi/python101/blob/main/Labs/05_2_functions_positional_keyword_optional_lab.ipynb)
 
 ## Key Concepts to Remember
