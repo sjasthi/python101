@@ -63,10 +63,10 @@ By the end of this week, students will be able to:
 
 ### Quiz 10 (10 points)
 📝 Take the Quiz and submit the screenshot of your final score  
-[Quiz 11 - Functions: Positional, Keyword, and Optional Arguments](https://github.com/sjasthi/python101/blob/main/Quizzes/05_2_functions_positional_keyword_optional_playbook_quiz.html)
+[Quiz 10 - Functions: Positional, Keyword, and Optional Arguments](https://github.com/sjasthi/python101/blob/main/Quizzes/05_2_functions_positional_keyword_optional_playbook_quiz.html)
 
 ### Lab 10 (10 points)
-🔬 [Lab 11 - Function Arguments Experimentation](https://github.com/sjasthi/python101/blob/main/Labs/05_2_functions_positional_keyword_optional_lab.ipynb)
+🔬 [Lab 10 - Function Arguments Experimentation](https://github.com/sjasthi/python101/blob/main/Labs/05_2_functions_positional_keyword_optional_lab.ipynb)
 
 ## Key Concepts to Remember
 
