@@ -1,4 +1,4 @@
-# Week 10: Functions - Introduction
+# Week 9: Functions - Introduction
 
 ## Overview
 This week introduces the fundamental concepts of functions in Python, including how to define, implement, and call functions. Students will learn the difference between void and value-returning functions, as well as understand the distinction between built-in and user-defined functions.
@@ -106,12 +106,12 @@ Students should be able to:
 - Explain the difference between void and value-returning functions
 
 ## What is due today?
-- Quiz 10 - Please see Week 10 folder in google classroom
-- Lab 10 - Please see Week 10 folder in google classroom
+- Quiz 9 - Please see Week 9 folder in google classroom
+- Lab 9 - Please see Week 9 folder in google classroom
   
 ## Next Week Preview
-Week 11 will explore different types of function arguments: formal vs actual arguments, positional arguments, keyword arguments, and default values.
+Week 10 will explore different types of function arguments: formal vs actual arguments, positional arguments, keyword arguments, and default values.
 
 ---
 
-**Note:** Make sure to review the presentation and complete all exercises in the Colab notebook before moving to Week 11.
+**Note:** Make sure to review the presentation and complete all exercises in the Colab notebook before moving to Week 10.
