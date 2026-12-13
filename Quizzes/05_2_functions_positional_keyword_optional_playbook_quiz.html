@@ -435,6 +435,33 @@
             background: #5a6268;
             transform: scale(1.05);
         }
+        .playbook-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 24px;
+            border-bottom: 2px solid #e0e4ff;
+        }
+
+        .playbook-tabs button {
+            padding: 10px 16px;
+            border: 0;
+            border-bottom: 3px solid transparent;
+            background: #f8f9ff;
+            color: #3d3670;
+            font: inherit;
+            cursor: pointer;
+        }
+
+        .playbook-tabs button[aria-selected="true"] {
+            border-bottom-color: #5b4ba0;
+            background: #e9e5ff;
+            font-weight: bold;
+        }
+
+        .quiz-container {
+            margin-top: 0;
+        }
     </style>
 </head>
 <body>
@@ -445,42 +472,54 @@
         </div>
 
         <div class="content">
-            <!-- Introduction Section -->
-            <div class="section">
-                <h2>📚 Introduction to Function Arguments</h2>
-                <div class="concept-card">
-                    <h3>What are Function Arguments?</h3>
-                    <p>Function arguments are values passed to a function when it's called. They provide data that the function needs to perform its task. Python offers multiple ways to pass arguments, each with its own advantages!</p>
-                    <div class="highlight-box">
-                        <strong>Key Terms:</strong>
-                        <ul>
-                            <li><strong>Parameter:</strong> Variable in the function definition (blueprint)</li>
-                            <li><strong>Argument:</strong> Actual value passed when calling the function (data)</li>
-                        </ul>
-                    </div>
-                </div>
+            <div class="playbook-tabs" role="tablist" aria-label="Playbook sections">
+                <button type="button" role="tab" id="tab-introduction" aria-controls="panel-introduction" aria-selected="true">Introduction</button>
+                <button type="button" role="tab" id="tab-functional" aria-controls="panel-functional" aria-selected="false" tabindex="-1">Functional</button>
+                <button type="button" role="tab" id="tab-keyword" aria-controls="panel-keyword" aria-selected="false" tabindex="-1">Keyword</button>
+                <button type="button" role="tab" id="tab-optional" aria-controls="panel-optional" aria-selected="false" tabindex="-1">Optional</button>
+                <button type="button" role="tab" id="tab-quiz" aria-controls="panel-quiz" aria-selected="false" tabindex="-1">Quiz</button>
+            </div>
 
-                <div class="static-code"><span class="comment"># Example of parameters vs arguments</span>
+            <section id="panel-introduction" role="tabpanel" aria-labelledby="tab-introduction" tabindex="0">
+                <!-- Introduction Section -->
+                <div class="section">
+                    <h2>📚 Introduction to Function Arguments</h2>
+                    <div class="concept-card">
+                        <h3>What are Function Arguments?</h3>
+                        <p>Function arguments are values passed to a function when it's called. They provide data that the function needs to perform its task. Python offers multiple ways to pass arguments, each with its own advantages!</p>
+                        <div class="highlight-box">
+                            <strong>Key Terms:</strong>
+                            <ul>
+                                <li><strong>Parameter:</strong> Variable in the function definition (blueprint)</li>
+                                <li><strong>Argument:</strong> Actual value passed when calling the function (data)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="static-code"><span class="comment"># Example of parameters vs arguments</span>
 <span class="keyword">def</span> <span class="function">greet</span>(name, age):  <span class="comment"># 'name' and 'age' are parameters</span>
     <span class="keyword">print</span>(<span class="string">f"Hello {name}, you are {age} years old!"</span>)
 
 <span class="function">greet</span>(<span class="string">"Alice"</span>, 15)  <span class="comment"># "Alice" and 15 are arguments</span></div>
-            </div>
-
-            <!-- Positional Arguments Section -->
-            <div class="section">
-                <h2>🎯 Positional Arguments</h2>
-                <div class="concept-card">
-                    <h3>Understanding Positional Arguments</h3>
-                    <p>Positional arguments are matched to parameters based on their position (order) in the function call. The first argument goes to the first parameter, the second to the second, and so on.</p>
-                    <ul>
-                        <li>Order matters! Changing the order changes the meaning.</li>
-                        <li>Most common and straightforward way to pass arguments.</li>
-                        <li>Number of arguments must match the number of parameters.</li>
-                    </ul>
                 </div>
 
-                <div class="static-code"><span class="comment"># Positional arguments example</span>
+            </section>
+
+            <section id="panel-functional" role="tabpanel" aria-labelledby="tab-functional" tabindex="0" hidden>
+                <!-- Positional Arguments Section -->
+                <div class="section">
+                    <h2>🎯 Positional Arguments</h2>
+                    <div class="concept-card">
+                        <h3>Understanding Positional Arguments</h3>
+                        <p>Positional arguments are matched to parameters based on their position (order) in the function call. The first argument goes to the first parameter, the second to the second, and so on.</p>
+                        <ul>
+                            <li>Order matters! Changing the order changes the meaning.</li>
+                            <li>Most common and straightforward way to pass arguments.</li>
+                            <li>When all parameters are required and you supply them by position, pass one value for each parameter.</li>
+                        </ul>
+                    </div>
+
+                    <div class="static-code"><span class="comment"># Positional arguments example</span>
 <span class="keyword">def</span> <span class="function">calculate_rectangle_area</span>(length, width):
     <span class="keyword">return</span> length * width
 
@@ -488,43 +527,43 @@
 area1 = <span class="function">calculate_rectangle_area</span>(5, 3)
 <span class="keyword">print</span>(area1)  <span class="comment"># Output: 15</span>
 
-<span class="comment"># Different order gives different result!</span>
+<span class="comment"># Swapping the order swaps which value each parameter receives.</span>
 area2 = <span class="function">calculate_rectangle_area</span>(3, 5)
-<span class="keyword">print</span>(area2)  <span class="comment"># Output: 15 (same here, but concept matters!)</span></div>
+<span class="keyword">print</span>(area2)  <span class="comment"># Output: 15 because multiplication is commutative.</span></div>
 
-                <div class="interactive-code">
-                    <div class="code-header">
-                        <h4>🚀 Try It: Positional Arguments</h4>
-                        <button class="run-btn" onclick="runCode(1)">Run Code</button>
-                    </div>
-                    <textarea class="code-editor" id="code1"># Create a function that introduces a person
+                    <div class="interactive-code">
+                        <div class="code-header">
+                            <h4>🚀 Try It: Positional Arguments</h4>
+                            <button class="run-btn" onclick="runCode(1)">Run Code</button>
+                        </div>
+                        <textarea class="code-editor" id="code1"># Create a function that introduces a person
 def introduce_person(name, age, city):
     print(f"{name} is {age} years old and lives in {city}.")
 
 # Try calling with different orders
 introduce_person("Sarah", 16, "Chicago")
 introduce_person("Chicago", "Sarah", 16)  # Wrong order!</textarea>
-                    <div class="code-output" id="output1">
-                        <div class="output-label">Output:</div>
-                        <div id="result1"></div>
+                        <div class="code-output" id="output1">
+                            <div class="output-label">Output:</div>
+                            <div id="result1"></div>
+                        </div>
                     </div>
-                </div>
 
-                <div class="concept-card">
-                    <h3>⚠️ Common Mistakes with Positional Arguments</h3>
-                    <ul>
-                        <li><strong>Wrong number of arguments:</strong> Too few or too many arguments cause errors</li>
-                        <li><strong>Wrong order:</strong> Arguments in the wrong order lead to unexpected results</li>
-                        <li><strong>Type confusion:</strong> Passing wrong types can cause runtime errors</li>
-                    </ul>
-                </div>
-
-                <div class="interactive-code">
-                    <div class="code-header">
-                        <h4>🚀 Practice: Fix the Errors</h4>
-                        <button class="run-btn" onclick="runCode(2)">Run Code</button>
+                    <div class="concept-card">
+                        <h3>⚠️ Common Mistakes with Positional Arguments</h3>
+                        <ul>
+                            <li><strong>Wrong number of arguments:</strong> Too few or too many arguments cause errors</li>
+                            <li><strong>Wrong order:</strong> Arguments in the wrong order lead to unexpected results</li>
+                            <li><strong>Type confusion:</strong> Passing wrong types can cause runtime errors</li>
+                        </ul>
                     </div>
-                    <textarea class="code-editor" id="code2"># This function calculates the power
+
+                    <div class="interactive-code">
+                        <div class="code-header">
+                            <h4>🚀 Practice: Fix the Errors</h4>
+                            <button class="run-btn" onclick="runCode(2)">Run Code</button>
+                        </div>
+                        <textarea class="code-editor" id="code2"># This function calculates the power
 def calculate_power(base, exponent):
     return base ** exponent
 
@@ -535,28 +574,31 @@ print(f"Result: {result}")
 # Now fix it to get 2^3 = 8
 result_fixed = calculate_power(2, 3)
 print(f"Fixed result: {result_fixed}")</textarea>
-                    <div class="code-output" id="output2">
-                        <div class="output-label">Output:</div>
-                        <div id="result2"></div>
+                        <div class="code-output" id="output2">
+                            <div class="output-label">Output:</div>
+                            <div id="result2"></div>
+                        </div>
                     </div>
                 </div>
-            </div>
 
-            <!-- Keyword Arguments Section -->
-            <div class="section">
-                <h2>🔑 Keyword Arguments</h2>
-                <div class="concept-card">
-                    <h3>Understanding Keyword Arguments</h3>
-                    <p>Keyword arguments are passed with parameter names explicitly specified. This makes the code more readable and allows you to pass arguments in any order!</p>
-                    <ul>
-                        <li>Use the syntax: <code>parameter_name=value</code></li>
-                        <li>Order doesn't matter when using keyword arguments</li>
-                        <li>Makes code more readable and self-documenting</li>
-                        <li>Helps prevent errors from wrong argument order</li>
-                    </ul>
-                </div>
+            </section>
 
-                <div class="static-code"><span class="comment"># Keyword arguments example</span>
+            <section id="panel-keyword" role="tabpanel" aria-labelledby="tab-keyword" tabindex="0" hidden>
+                <!-- Keyword Arguments Section -->
+                <div class="section">
+                    <h2>🔑 Keyword Arguments</h2>
+                    <div class="concept-card">
+                        <h3>Understanding Keyword Arguments</h3>
+                        <p>Keyword arguments are passed with parameter names explicitly specified. This makes the code more readable and allows you to pass arguments in any order!</p>
+                        <ul>
+                            <li>Use the syntax: <code>parameter_name=value</code></li>
+                            <li>Order doesn't matter when using keyword arguments</li>
+                            <li>Makes code more readable and self-documenting</li>
+                            <li>Helps prevent errors from wrong argument order</li>
+                        </ul>
+                    </div>
+
+                    <div class="static-code"><span class="comment"># Keyword arguments example</span>
 <span class="keyword">def</span> <span class="function">book_flight</span>(passenger, destination, date, seat_class):
     <span class="keyword">return</span> <span class="string">f"{passenger} booked {seat_class} to {destination} on {date}"</span>
 
@@ -576,12 +618,12 @@ booking2 = <span class="function">book_flight</span>(
     passenger=<span class="string">"John"</span>
 )</div>
 
-                <div class="interactive-code">
-                    <div class="code-header">
-                        <h4>🚀 Try It: Keyword Arguments</h4>
-                        <button class="run-btn" onclick="runCode(3)">Run Code</button>
-                    </div>
-                    <textarea class="code-editor" id="code3"># Create a function for student registration
+                    <div class="interactive-code">
+                        <div class="code-header">
+                            <h4>🚀 Try It: Keyword Arguments</h4>
+                            <button class="run-btn" onclick="runCode(3)">Run Code</button>
+                        </div>
+                        <textarea class="code-editor" id="code3"># Create a function for student registration
 def register_student(name, grade, subject, teacher):
     print(f"{name} (Grade {grade}) registered for {subject} with {teacher}")
 
@@ -600,21 +642,21 @@ register_student(
     grade=9,
     name="Liam"
 )</textarea>
-                    <div class="code-output" id="output3">
-                        <div class="output-label">Output:</div>
-                        <div id="result3"></div>
+                        <div class="code-output" id="output3">
+                            <div class="output-label">Output:</div>
+                            <div id="result3"></div>
+                        </div>
                     </div>
-                </div>
 
-                <div class="concept-card">
-                    <h3>🔄 Mixing Positional and Keyword Arguments</h3>
-                    <p>You can use both positional and keyword arguments in the same function call, but positional arguments MUST come before keyword arguments!</p>
-                    <div class="highlight-box">
-                        <strong>Rule:</strong> Positional arguments first, then keyword arguments.
+                    <div class="concept-card">
+                        <h3>🔄 Mixing Positional and Keyword Arguments</h3>
+                        <p>You can use both positional and keyword arguments in the same function call, but positional arguments MUST come before keyword arguments!</p>
+                        <div class="highlight-box">
+                            <strong>Rule:</strong> Positional arguments first, then keyword arguments.
+                        </div>
                     </div>
-                </div>
 
-                <div class="static-code"><span class="comment"># Mixing positional and keyword arguments</span>
+                    <div class="static-code"><span class="comment"># Mixing positional and keyword arguments</span>
 <span class="keyword">def</span> <span class="function">create_profile</span>(username, email, age, city):
     <span class="keyword">print</span>(<span class="string">f"User: {username}, Email: {email}, Age: {age}, City: {city}"</span>)
 
@@ -624,12 +666,12 @@ register_student(
 <span class="comment"># ❌ Wrong: Keyword before positional causes error!</span>
 <span class="comment"># create_profile(username="alex123", "alex@email.com", 17, "Boston")</span></div>
 
-                <div class="interactive-code">
-                    <div class="code-header">
-                        <h4>🚀 Practice: Mixing Arguments</h4>
-                        <button class="run-btn" onclick="runCode(4)">Run Code</button>
-                    </div>
-                    <textarea class="code-editor" id="code4"># Function for ordering pizza
+                    <div class="interactive-code">
+                        <div class="code-header">
+                            <h4>🚀 Practice: Mixing Arguments</h4>
+                            <button class="run-btn" onclick="runCode(4)">Run Code</button>
+                        </div>
+                        <textarea class="code-editor" id="code4"># Function for ordering pizza
 def order_pizza(size, topping1, topping2, delivery, tip):
     order = f"{size} pizza with {topping1} and {topping2}"
     order += f"\nDelivery: {delivery}, Tip: ${tip}"
@@ -640,28 +682,31 @@ order_pizza("Large", "pepperoni", "mushrooms", delivery=True, tip=5)
 
 # Try another combination
 order_pizza("Medium", "olives", topping2="cheese", delivery=False, tip=0)</textarea>
-                    <div class="code-output" id="output4">
-                        <div class="output-label">Output:</div>
-                        <div id="result4"></div>
+                        <div class="code-output" id="output4">
+                            <div class="output-label">Output:</div>
+                            <div id="result4"></div>
+                        </div>
                     </div>
                 </div>
-            </div>
 
-            <!-- Optional Arguments Section -->
-            <div class="section">
-                <h2>⭐ Optional Arguments (Default Parameters)</h2>
-                <div class="concept-card">
-                    <h3>Understanding Optional Arguments</h3>
-                    <p>Optional arguments have default values assigned in the function definition. If you don't provide a value when calling the function, the default value is used automatically!</p>
-                    <ul>
-                        <li>Define with syntax: <code>parameter=default_value</code></li>
-                        <li>Make functions more flexible and easier to use</li>
-                        <li>Optional parameters must come after required parameters</li>
-                        <li>Can be overridden by passing a new value</li>
-                    </ul>
-                </div>
+            </section>
 
-                <div class="static-code"><span class="comment"># Optional arguments example</span>
+            <section id="panel-optional" role="tabpanel" aria-labelledby="tab-optional" tabindex="0" hidden>
+                <!-- Optional Arguments Section -->
+                <div class="section">
+                    <h2>⭐ Optional Arguments (Default Parameters)</h2>
+                    <div class="concept-card">
+                        <h3>Understanding Optional Arguments</h3>
+                        <p>Optional arguments have default values assigned in the function definition. If you don't provide a value when calling the function, the default value is used automatically!</p>
+                        <ul>
+                            <li>Define with syntax: <code>parameter=default_value</code></li>
+                            <li>Make functions more flexible and easier to use</li>
+                            <li>Optional parameters must come after required parameters</li>
+                            <li>Can be overridden by passing a new value</li>
+                        </ul>
+                    </div>
+
+                    <div class="static-code"><span class="comment"># Optional arguments example</span>
 <span class="keyword">def</span> <span class="function">send_message</span>(recipient, message, priority=<span class="string">"normal"</span>, urgent=<span class="keyword">False</span>):
     <span class="keyword">print</span>(<span class="string">f"To: {recipient}"</span>)
     <span class="keyword">print</span>(<span class="string">f"Message: {message}"</span>)
@@ -676,12 +721,12 @@ order_pizza("Medium", "olives", topping2="cheese", delivery=False, tip=0)</texta
 <span class="comment"># Override both defaults</span>
 <span class="function">send_message</span>(<span class="string">"Carol"</span>, <span class="string">"Emergency!"</span>, priority=<span class="string">"critical"</span>, urgent=<span class="keyword">True</span>)</div>
 
-                <div class="interactive-code">
-                    <div class="code-header">
-                        <h4>🚀 Try It: Optional Arguments</h4>
-                        <button class="run-btn" onclick="runCode(5)">Run Code</button>
-                    </div>
-                    <textarea class="code-editor" id="code5"># Function to calculate grade with optional curve
+                    <div class="interactive-code">
+                        <div class="code-header">
+                            <h4>🚀 Try It: Optional Arguments</h4>
+                            <button class="run-btn" onclick="runCode(5)">Run Code</button>
+                        </div>
+                        <textarea class="code-editor" id="code5"># Function to calculate grade with optional curve
 def calculate_grade(score, total=100, curve=0):
     percentage = ((score + curve) / total) * 100
     
@@ -703,28 +748,28 @@ def calculate_grade(score, total=100, curve=0):
 calculate_grade(85)  # Uses defaults
 calculate_grade(85, curve=5)  # Override curve
 calculate_grade(75, total=90, curve=3)  # Override both</textarea>
-                    <div class="code-output" id="output5">
-                        <div class="output-label">Output:</div>
-                        <div id="result5"></div>
+                        <div class="code-output" id="output5">
+                            <div class="output-label">Output:</div>
+                            <div id="result5"></div>
+                        </div>
                     </div>
-                </div>
 
-                <div class="concept-card">
-                    <h3>📋 Default Values Best Practices</h3>
-                    <ul>
-                        <li><strong>Use immutable defaults:</strong> Prefer numbers, strings, None, True/False</li>
-                        <li><strong>Document defaults:</strong> Make it clear what default behavior is</li>
-                        <li><strong>Sensible defaults:</strong> Choose defaults that work for most cases</li>
-                        <li><strong>Avoid mutable defaults:</strong> Don't use lists or dictionaries as defaults (advanced topic!)</li>
-                    </ul>
-                </div>
-
-                <div class="interactive-code">
-                    <div class="code-header">
-                        <h4>🚀 Practice: Create a Flexible Function</h4>
-                        <button class="run-btn" onclick="runCode(6)">Run Code</button>
+                    <div class="concept-card">
+                        <h3>📋 Default Values Best Practices</h3>
+                        <ul>
+                            <li><strong>Use immutable defaults:</strong> Prefer numbers, strings, None, True/False</li>
+                            <li><strong>Document defaults:</strong> Make it clear what default behavior is</li>
+                            <li><strong>Sensible defaults:</strong> Choose defaults that work for most cases</li>
+                            <li><strong>Avoid mutable defaults:</strong> Don't use lists or dictionaries as defaults (advanced topic!)</li>
+                        </ul>
                     </div>
-                    <textarea class="code-editor" id="code6"># Create a function for customizing greetings
+
+                    <div class="interactive-code">
+                        <div class="code-header">
+                            <h4>🚀 Practice: Create a Flexible Function</h4>
+                            <button class="run-btn" onclick="runCode(6)">Run Code</button>
+                        </div>
+                        <textarea class="code-editor" id="code6"># Create a function for customizing greetings
 def create_greeting(name, greeting="Hello", punctuation="!", enthusiasm=1):
     # Repeat punctuation based on enthusiasm level
     punct = punctuation * enthusiasm
@@ -737,69 +782,69 @@ create_greeting("Alice")  # All defaults
 create_greeting("Bob", greeting="Hi")  # Custom greeting
 create_greeting("Charlie", punctuation="!!!", enthusiasm=2)  # Custom punctuation
 create_greeting("Diana", "Hey", "!", 3)  # All custom (positional)</textarea>
-                    <div class="code-output" id="output6">
-                        <div class="output-label">Output:</div>
-                        <div id="result6"></div>
+                        <div class="code-output" id="output6">
+                            <div class="output-label">Output:</div>
+                            <div id="result6"></div>
+                        </div>
                     </div>
                 </div>
-            </div>
 
-            <!-- Comparison Section -->
-            <div class="section">
-                <h2>📊 Argument Types Comparison</h2>
-                <div class="concept-card">
-                    <h3>Quick Reference Guide</h3>
-                    <table class="comparison-table">
-                        <thead>
-                            <tr>
-                                <th>Argument Type</th>
-                                <th>Syntax</th>
-                                <th>Order Matters?</th>
-                                <th>When to Use</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td><strong>Positional</strong></td>
-                                <td><code>func(val1, val2)</code></td>
-                                <td>✅ Yes</td>
-                                <td>Simple functions, few parameters, order is obvious</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Keyword</strong></td>
-                                <td><code>func(param1=val1, param2=val2)</code></td>
-                                <td>❌ No</td>
-                                <td>Many parameters, improve readability, avoid mistakes</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Optional (Default)</strong></td>
-                                <td><code>def func(param=default_val)</code></td>
-                                <td>❌ No (comes last)</td>
-                                <td>Flexible functions, common default behavior</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-
-            <!-- Real World Example -->
-            <div class="section">
-                <h2>🌍 Real-World Example: Student Management System</h2>
-                <div class="concept-card">
-                    <h3>Putting It All Together</h3>
-                    <p>Let's create a comprehensive example that uses all three types of arguments!</p>
-                </div>
-
-                <div class="interactive-code">
-                    <div class="code-header">
-                        <h4>🚀 Complete Example: Student Management</h4>
-                        <button class="run-btn" onclick="runCode(7)">Run Code</button>
+                <!-- Comparison Section -->
+                <div class="section">
+                    <h2>📊 Argument Types Comparison</h2>
+                    <div class="concept-card">
+                        <h3>Quick Reference Guide</h3>
+                        <table class="comparison-table">
+                            <thead>
+                                <tr>
+                                    <th>Argument Type</th>
+                                    <th>Syntax</th>
+                                    <th>Order Matters?</th>
+                                    <th>When to Use</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Positional</strong></td>
+                                    <td><code>func(val1, val2)</code></td>
+                                    <td>✅ Yes</td>
+                                    <td>Simple functions, few parameters, order is obvious</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Keyword</strong></td>
+                                    <td><code>func(param1=val1, param2=val2)</code></td>
+                                    <td>❌ No</td>
+                                    <td>Many parameters, improve readability, avoid mistakes</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Optional (Default)</strong></td>
+                                    <td><code>def func(param=default_val)</code></td>
+                                    <td>❌ No (comes last)</td>
+                                    <td>Flexible functions, common default behavior</td>
+                                </tr>
+                            </tbody>
+                        </table>
                     </div>
-                    <textarea class="code-editor" id="code7"># Comprehensive function using all argument types
+                </div>
+
+                <!-- Real World Example -->
+                <div class="section">
+                    <h2>🌍 Real-World Example: Student Management System</h2>
+                    <div class="concept-card">
+                        <h3>Putting It All Together</h3>
+                        <p>Let's create a comprehensive example that uses all three types of arguments!</p>
+                    </div>
+
+                    <div class="interactive-code">
+                        <div class="code-header">
+                            <h4>🚀 Complete Example: Student Management</h4>
+                            <button class="run-btn" onclick="runCode(7)">Run Code</button>
+                        </div>
+                        <textarea class="code-editor" id="code7"># Comprehensive function using all argument types
 def add_student(student_id, name, grade, 
-                email="not_provided@school.edu", 
-                phone="000-000-0000",
-                active=True):
+                    email="not_provided@school.edu", 
+                    phone="000-000-0000",
+                    active=True):
     """
     Add a student to the system.
     
@@ -842,232 +887,237 @@ add_student(
 
 # Example 4: Mixed approach
 add_student(1004, "Diana Prince", 12, 
-            phone="555-5678", 
-            email="diana@school.edu")</textarea>
-                    <div class="code-output" id="output7">
-                        <div class="output-label">Output:</div>
-                        <div id="result7"></div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Quiz Section -->
-            <div class="quiz-container">
-                <div class="quiz-header">
-                    <h2>🎓 Knowledge Check Quiz</h2>
-                    <p>Test your understanding of function arguments!</p>
-                </div>
-
-                <div class="progress-container">
-                    <div class="progress-bar" id="progressBar"></div>
-                </div>
-
-                <div class="questions-container">
-                    <!-- Question 1 -->
-                    <div class="question-card">
-                        <span class="question-number">Question 1</span>
-                        <p class="question-text">What is the main characteristic of positional arguments?</p>
-                        <ul class="options" data-question="1" data-correct="b">
-                            <li class="option" data-answer="a">They can be passed in any order</li>
-                            <li class="option" data-answer="b">They must be passed in the same order as defined in the function</li>
-                            <li class="option" data-answer="c">They always have default values</li>
-                            <li class="option" data-answer="d">They are optional</li>
-                        </ul>
-                        <div class="explanation">
-                            <strong>Explanation:</strong> Positional arguments are matched to parameters based on their position (order) in the function call. The first argument goes to the first parameter, second to second, etc.
-                        </div>
-                    </div>
-
-                    <!-- Question 2 -->
-                    <div class="question-card">
-                        <span class="question-number">Question 2</span>
-                        <p class="question-text">Given <code>def calculate(x, y, z):</code>, which call is correct using keyword arguments?</p>
-                        <ul class="options" data-question="2" data-correct="c">
-                            <li class="option" data-answer="a"><code>calculate(5, y=10, 15)</code></li>
-                            <li class="option" data-answer="b"><code>calculate(x=5, 10, z=15)</code></li>
-                            <li class="option" data-answer="c"><code>calculate(z=15, x=5, y=10)</code></li>
-                            <li class="option" data-answer="d"><code>calculate(5=x, 10=y, 15=z)</code></li>
-                        </ul>
-                        <div class="explanation">
-                            <strong>Explanation:</strong> When using keyword arguments, you can pass them in any order. The syntax is <code>parameter=value</code>. Options a and b mix positional and keyword incorrectly (positional must come first), and d has the syntax backwards.
-                        </div>
-                    </div>
-
-                    <!-- Question 3 -->
-                    <div class="question-card">
-                        <span class="question-number">Question 3</span>
-                        <p class="question-text">What happens if you don't provide a value for an optional parameter?</p>
-                        <ul class="options" data-question="3" data-correct="b">
-                            <li class="option" data-answer="a">The function raises an error</li>
-                            <li class="option" data-answer="b">The default value is used</li>
-                            <li class="option" data-answer="c">The parameter is set to None</li>
-                            <li class="option" data-answer="d">The function cannot execute</li>
-                        </ul>
-                        <div class="explanation">
-                            <strong>Explanation:</strong> Optional parameters have default values defined in the function. If you don't provide a value when calling the function, the default value is automatically used.
-                        </div>
-                    </div>
-
-                    <!-- Question 4 -->
-                    <div class="question-card">
-                        <span class="question-number">Question 4</span>
-                        <p class="question-text">Which function definition is correct for optional parameters?</p>
-                        <ul class="options" data-question="4" data-correct="c">
-                            <li class="option" data-answer="a"><code>def func(x=5, y, z=10):</code></li>
-                            <li class="option" data-answer="b"><code>def func(x=5, y=10, z):</code></li>
-                            <li class="option" data-answer="c"><code>def func(x, y=5, z=10):</code></li>
-                            <li class="option" data-answer="d"><code>def func(x, y, z=10, w):</code></li>
-                        </ul>
-                        <div class="explanation">
-                            <strong>Explanation:</strong> Required parameters (without defaults) must come before optional parameters (with defaults). Only option c follows this rule correctly.
-                        </div>
-                    </div>
-
-                    <!-- Question 5 -->
-                    <div class="question-card">
-                        <span class="question-number">Question 5</span>
-                        <p class="question-text">What is the output?<br><code>def greet(name, msg="Hello"):<br>&nbsp;&nbsp;&nbsp;&nbsp;print(f"{msg} {name}")<br>greet("Alice")</code></p>
-                        <ul class="options" data-question="5" data-correct="a">
-                            <li class="option" data-answer="a">Hello Alice</li>
-                            <li class="option" data-answer="b">Alice Hello</li>
-                            <li class="option" data-answer="c">Error: missing argument</li>
-                            <li class="option" data-answer="d">msg Alice</li>
-                        </ul>
-                        <div class="explanation">
-                            <strong>Explanation:</strong> The function is called with only the required argument "Alice". The optional parameter <code>msg</code> uses its default value "Hello", resulting in "Hello Alice".
-                        </div>
-                    </div>
-
-                    <!-- Question 6 -->
-                    <div class="question-card">
-                        <span class="question-number">Question 6</span>
-                        <p class="question-text">Which statement about mixing positional and keyword arguments is TRUE?</p>
-                        <ul class="options" data-question="6" data-correct="d">
-                            <li class="option" data-answer="a">Keyword arguments must come before positional arguments</li>
-                            <li class="option" data-answer="b">You cannot mix positional and keyword arguments</li>
-                            <li class="option" data-answer="c">They can be in any order</li>
-                            <li class="option" data-answer="d">Positional arguments must come before keyword arguments</li>
-                        </ul>
-                        <div class="explanation">
-                            <strong>Explanation:</strong> When mixing both types, positional arguments MUST come first, followed by keyword arguments. This is a Python syntax rule.
-                        </div>
-                    </div>
-
-                    <!-- Question 7 -->
-                    <div class="question-card">
-                        <span class="question-number">Question 7</span>
-                        <p class="question-text">What is the output?<br><code>def power(base, exp=2):<br>&nbsp;&nbsp;&nbsp;&nbsp;return base ** exp<br>result = power(3)</code></p>
-                        <ul class="options" data-question="7" data-correct="c">
-                            <li class="option" data-answer="a">3</li>
-                            <li class="option" data-answer="b">6</li>
-                            <li class="option" data-answer="c">9</li>
-                            <li class="option" data-answer="d">Error</li>
-                        </ul>
-                        <div class="explanation">
-                            <strong>Explanation:</strong> <code>power(3)</code> provides base=3 and uses the default exp=2. So it calculates 3² = 9.
-                        </div>
-                    </div>
-
-                    <!-- Question 8 -->
-                    <div class="question-card">
-                        <span class="question-number">Question 8</span>
-                        <p class="question-text">Which function call will cause an error?<br><code>def register(username, email, age=18):</code></p>
-                        <ul class="options" data-question="8" data-correct="c">
-                            <li class="option" data-answer="a"><code>register("john", "j@mail.com")</code></li>
-                            <li class="option" data-answer="b"><code>register("john", "j@mail.com", 25)</code></li>
-                            <li class="option" data-answer="c"><code>register("john", age=25)</code></li>
-                            <li class="option" data-answer="d"><code>register(username="john", email="j@mail.com")</code></li>
-                        </ul>
-                        <div class="explanation">
-                            <strong>Explanation:</strong> Option c is missing the required <code>email</code> parameter. Even though <code>age</code> is optional, <code>username</code> and <code>email</code> are required and must be provided.
-                        </div>
-                    </div>
-
-                    <!-- Question 9 -->
-                    <div class="question-card">
-                        <span class="question-number">Question 9</span>
-                        <p class="question-text">What is the primary advantage of keyword arguments?</p>
-                        <ul class="options" data-question="9" data-correct="b">
-                            <li class="option" data-answer="a">They execute faster than positional arguments</li>
-                            <li class="option" data-answer="b">They make code more readable and prevent order-related errors</li>
-                            <li class="option" data-answer="c">They are required for all functions</li>
-                            <li class="option" data-answer="d">They automatically validate input types</li>
-                        </ul>
-                        <div class="explanation">
-                            <strong>Explanation:</strong> Keyword arguments improve code readability by explicitly showing which value goes to which parameter, and they prevent mistakes from incorrect argument order since order doesn't matter.
-                        </div>
-                    </div>
-
-                    <!-- Question 10 -->
-                    <div class="question-card">
-                        <span class="question-number">Question 10</span>
-                        <p class="question-text">What is the output?<br><code>def describe(item, color="red", size="medium"):<br>&nbsp;&nbsp;&nbsp;&nbsp;print(f"{size} {color} {item}")<br>describe("apple", size="large")</code></p>
-                        <ul class="options" data-question="10" data-correct="a">
-                            <li class="option" data-answer="a">large red apple</li>
-                            <li class="option" data-answer="b">medium red apple</li>
-                            <li class="option" data-answer="c">large medium apple</li>
-                            <li class="option" data-answer="d">Error occurs</li>
-                        </ul>
-                        <div class="explanation">
-                            <strong>Explanation:</strong> The function is called with positional argument "apple" for <code>item</code>, default value "red" for <code>color</code>, and keyword argument "large" for <code>size</code>, resulting in "large red apple".
-                        </div>
-                    </div>
-
-                    <!-- Question 11 -->
-                    <div class="question-card">
-                        <span class="question-number">Question 11</span>
-                        <p class="question-text">How many arguments are required to call this function?<br><code>def calculate(a, b, c=5, d=10):</code></p>
-                        <ul class="options" data-question="11" data-correct="b">
-                            <li class="option" data-answer="a">0</li>
-                            <li class="option" data-answer="b">2</li>
-                            <li class="option" data-answer="c">3</li>
-                            <li class="option" data-answer="d">4</li>
-                        </ul>
-                        <div class="explanation">
-                            <strong>Explanation:</strong> Only <code>a</code> and <code>b</code> are required parameters (no default values). Parameters <code>c</code> and <code>d</code> have default values, making them optional.
-                        </div>
-                    </div>
-
-                    <!-- Question 12 -->
-                    <div class="question-card">
-                        <span class="question-number">Question 12</span>
-                        <p class="question-text">Which is the correct way to override only the last optional parameter?<br><code>def func(x, y, a=1, b=2, c=3):</code></p>
-                        <ul class="options" data-question="12" data-correct="d">
-                            <li class="option" data-answer="a"><code>func(5, 10, 15)</code></li>
-                            <li class="option" data-answer="b"><code>func(5, 10, c)</code></li>
-                            <li class="option" data-answer="c"><code>func(5, 10, 3=15)</code></li>
-                            <li class="option" data-answer="d"><code>func(5, 10, c=15)</code></li>
-                        </ul>
-                        <div class="explanation">
-                            <strong>Explanation:</strong> To override only <code>c</code> while keeping default values for <code>a</code> and <code>b</code>, you must use keyword argument syntax: <code>c=15</code>.
+                phone="555-5678", 
+                email="diana@school.edu")</textarea>
+                        <div class="code-output" id="output7">
+                            <div class="output-label">Output:</div>
+                            <div id="result7"></div>
                         </div>
                     </div>
                 </div>
 
-                <button class="submit-btn" id="submitBtn">Submit Quiz</button>
+            </section>
 
-                <div class="score-display" id="scoreDisplay">
-                    <h3>Quiz Complete! 🎉</h3>
-                    <div class="score-number" id="scoreNumber">0/12</div>
-                    <p id="scoreMessage"></p>
-                    <button class="reset-btn" id="resetBtn">Try Again</button>
+            <section id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz" tabindex="0" hidden>
+                <!-- Quiz Section -->
+                <div class="quiz-container">
+                    <div class="quiz-header">
+                        <h2>🎓 Knowledge Check Quiz</h2>
+                        <p>Test your understanding of function arguments!</p>
+                    </div>
+
+                    <div class="progress-container">
+                        <div class="progress-bar" id="progressBar"></div>
+                    </div>
+
+                    <div class="questions-container">
+                        <!-- Question 1 -->
+                        <div class="question-card">
+                            <span class="question-number">Question 1</span>
+                            <p class="question-text">What is the main characteristic of positional arguments?</p>
+                            <ul class="options" data-question="1" data-correct="b">
+                                <li class="option" data-answer="a">They can be passed in any order</li>
+                                <li class="option" data-answer="b">They must be passed in the same order as defined in the function</li>
+                                <li class="option" data-answer="c">They always have default values</li>
+                                <li class="option" data-answer="d">They are optional</li>
+                            </ul>
+                            <div class="explanation">
+                                <strong>Explanation:</strong> Positional arguments are matched to parameters based on their position (order) in the function call. The first argument goes to the first parameter, second to second, etc.
+                            </div>
+                        </div>
+
+                        <!-- Question 2 -->
+                        <div class="question-card">
+                            <span class="question-number">Question 2</span>
+                            <p class="question-text">Given <code>def calculate(x, y, z):</code>, which call is correct using keyword arguments?</p>
+                            <ul class="options" data-question="2" data-correct="c">
+                                <li class="option" data-answer="a"><code>calculate(5, y=10, 15)</code></li>
+                                <li class="option" data-answer="b"><code>calculate(x=5, 10, z=15)</code></li>
+                                <li class="option" data-answer="c"><code>calculate(z=15, x=5, y=10)</code></li>
+                                <li class="option" data-answer="d"><code>calculate(5=x, 10=y, 15=z)</code></li>
+                            </ul>
+                            <div class="explanation">
+                                <strong>Explanation:</strong> When using keyword arguments, you can pass them in any order. The syntax is <code>parameter=value</code>. Options a and b mix positional and keyword incorrectly (positional must come first), and d has the syntax backwards.
+                            </div>
+                        </div>
+
+                        <!-- Question 3 -->
+                        <div class="question-card">
+                            <span class="question-number">Question 3</span>
+                            <p class="question-text">What happens if you don't provide a value for an optional parameter?</p>
+                            <ul class="options" data-question="3" data-correct="b">
+                                <li class="option" data-answer="a">The function raises an error</li>
+                                <li class="option" data-answer="b">The default value is used</li>
+                                <li class="option" data-answer="c">The parameter is set to None</li>
+                                <li class="option" data-answer="d">The function cannot execute</li>
+                            </ul>
+                            <div class="explanation">
+                                <strong>Explanation:</strong> Optional parameters have default values defined in the function. If you don't provide a value when calling the function, the default value is automatically used.
+                            </div>
+                        </div>
+
+                        <!-- Question 4 -->
+                        <div class="question-card">
+                            <span class="question-number">Question 4</span>
+                            <p class="question-text">Which function definition is correct for optional parameters?</p>
+                            <ul class="options" data-question="4" data-correct="c">
+                                <li class="option" data-answer="a"><code>def func(x=5, y, z=10):</code></li>
+                                <li class="option" data-answer="b"><code>def func(x=5, y=10, z):</code></li>
+                                <li class="option" data-answer="c"><code>def func(x, y=5, z=10):</code></li>
+                                <li class="option" data-answer="d"><code>def func(x, y, z=10, w):</code></li>
+                            </ul>
+                            <div class="explanation">
+                                <strong>Explanation:</strong> Required parameters (without defaults) must come before optional parameters (with defaults). Only option c follows this rule correctly.
+                            </div>
+                        </div>
+
+                        <!-- Question 5 -->
+                        <div class="question-card">
+                            <span class="question-number">Question 5</span>
+                            <p class="question-text">What is the output?<br><code>def greet(name, msg="Hello"):<br>&nbsp;&nbsp;&nbsp;&nbsp;print(f"{msg} {name}")<br>greet("Alice")</code></p>
+                            <ul class="options" data-question="5" data-correct="a">
+                                <li class="option" data-answer="a">Hello Alice</li>
+                                <li class="option" data-answer="b">Alice Hello</li>
+                                <li class="option" data-answer="c">Error: missing argument</li>
+                                <li class="option" data-answer="d">msg Alice</li>
+                            </ul>
+                            <div class="explanation">
+                                <strong>Explanation:</strong> The function is called with only the required argument "Alice". The optional parameter <code>msg</code> uses its default value "Hello", resulting in "Hello Alice".
+                            </div>
+                        </div>
+
+                        <!-- Question 6 -->
+                        <div class="question-card">
+                            <span class="question-number">Question 6</span>
+                            <p class="question-text">Which statement about mixing positional and keyword arguments is TRUE?</p>
+                            <ul class="options" data-question="6" data-correct="d">
+                                <li class="option" data-answer="a">Keyword arguments must come before positional arguments</li>
+                                <li class="option" data-answer="b">You cannot mix positional and keyword arguments</li>
+                                <li class="option" data-answer="c">They can be in any order</li>
+                                <li class="option" data-answer="d">Positional arguments must come before keyword arguments</li>
+                            </ul>
+                            <div class="explanation">
+                                <strong>Explanation:</strong> When mixing both types, positional arguments MUST come first, followed by keyword arguments. This is a Python syntax rule.
+                            </div>
+                        </div>
+
+                        <!-- Question 7 -->
+                        <div class="question-card">
+                            <span class="question-number">Question 7</span>
+                            <p class="question-text">What value is assigned to <code>result</code>?<br><code>def power(base, exp=2):<br>&nbsp;&nbsp;&nbsp;&nbsp;return base ** exp<br>result = power(3)</code></p>
+                            <ul class="options" data-question="7" data-correct="c">
+                                <li class="option" data-answer="a">3</li>
+                                <li class="option" data-answer="b">6</li>
+                                <li class="option" data-answer="c">9</li>
+                                <li class="option" data-answer="d">Error</li>
+                            </ul>
+                            <div class="explanation">
+                                <strong>Explanation:</strong> <code>power(3)</code> provides base=3 and uses the default exp=2. So it calculates 3² = 9.
+                            </div>
+                        </div>
+
+                        <!-- Question 8 -->
+                        <div class="question-card">
+                            <span class="question-number">Question 8</span>
+                            <p class="question-text">Which function call will cause an error?<br><code>def register(username, email, age=18):</code></p>
+                            <ul class="options" data-question="8" data-correct="c">
+                                <li class="option" data-answer="a"><code>register("john", "j@mail.com")</code></li>
+                                <li class="option" data-answer="b"><code>register("john", "j@mail.com", 25)</code></li>
+                                <li class="option" data-answer="c"><code>register("john", age=25)</code></li>
+                                <li class="option" data-answer="d"><code>register(username="john", email="j@mail.com")</code></li>
+                            </ul>
+                            <div class="explanation">
+                                <strong>Explanation:</strong> Option c is missing the required <code>email</code> parameter. Even though <code>age</code> is optional, <code>username</code> and <code>email</code> are required and must be provided.
+                            </div>
+                        </div>
+
+                        <!-- Question 9 -->
+                        <div class="question-card">
+                            <span class="question-number">Question 9</span>
+                            <p class="question-text">What is the primary advantage of keyword arguments?</p>
+                            <ul class="options" data-question="9" data-correct="b">
+                                <li class="option" data-answer="a">They execute faster than positional arguments</li>
+                                <li class="option" data-answer="b">They make code more readable and prevent order-related errors</li>
+                                <li class="option" data-answer="c">They are required for all functions</li>
+                                <li class="option" data-answer="d">They automatically validate input types</li>
+                            </ul>
+                            <div class="explanation">
+                                <strong>Explanation:</strong> Keyword arguments improve code readability by explicitly showing which value goes to which parameter, and they prevent mistakes from incorrect argument order since order doesn't matter.
+                            </div>
+                        </div>
+
+                        <!-- Question 10 -->
+                        <div class="question-card">
+                            <span class="question-number">Question 10</span>
+                            <p class="question-text">What is the output?<br><code>def describe(item, color="red", size="medium"):<br>&nbsp;&nbsp;&nbsp;&nbsp;print(f"{size} {color} {item}")<br>describe("apple", size="large")</code></p>
+                            <ul class="options" data-question="10" data-correct="a">
+                                <li class="option" data-answer="a">large red apple</li>
+                                <li class="option" data-answer="b">medium red apple</li>
+                                <li class="option" data-answer="c">large medium apple</li>
+                                <li class="option" data-answer="d">Error occurs</li>
+                            </ul>
+                            <div class="explanation">
+                                <strong>Explanation:</strong> The function is called with positional argument "apple" for <code>item</code>, default value "red" for <code>color</code>, and keyword argument "large" for <code>size</code>, resulting in "large red apple".
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <button class="submit-btn" id="submitBtn">Submit Quiz</button>
+
+                    <div class="score-display" id="scoreDisplay">
+                        <h3>Quiz Complete! 🎉</h3>
+                        <div class="score-number" id="finalResult"></div>
+                        <p id="scoreMessage"></p>
+                        <button class="reset-btn" id="resetBtn">Try Again</button>
+                    </div>
                 </div>
-            </div>
+            </section>
         </div>
     </div>
 
     <script>
+        const tabButtons = Array.from(document.querySelectorAll('[role="tab"]'));
+
+        function activateTab(activeTab) {
+            tabButtons.forEach(tab => {
+                const isActive = tab === activeTab;
+                tab.setAttribute('aria-selected', String(isActive));
+                tab.tabIndex = isActive ? 0 : -1;
+                document.getElementById(tab.getAttribute('aria-controls')).hidden = !isActive;
+            });
+        }
+
+        tabButtons.forEach((tab, index) => {
+            tab.addEventListener('click', () => activateTab(tab));
+            tab.addEventListener('keydown', event => {
+                const destinations = {
+                    ArrowLeft: (index + tabButtons.length - 1) % tabButtons.length,
+                    ArrowRight: (index + 1) % tabButtons.length,
+                    Home: 0,
+                    End: tabButtons.length - 1
+                };
+                if (!Object.hasOwn(destinations, event.key)) return;
+
+                event.preventDefault();
+                const nextTab = tabButtons[destinations[event.key]];
+                activateTab(nextTab);
+                nextTab.focus();
+            });
+        });
+
         // Quiz Logic
         const options = document.querySelectorAll('.option');
         const submitBtn = document.getElementById('submitBtn');
         const scoreDisplay = document.getElementById('scoreDisplay');
-        const scoreNumber = document.getElementById('scoreNumber');
+        const finalResult = document.getElementById('finalResult');
         const scoreMessage = document.getElementById('scoreMessage');
         const resetBtn = document.getElementById('resetBtn');
         const progressBar = document.getElementById('progressBar');
 
         let selectedAnswers = {};
-        let totalQuestions = 12;
+        const questionLists = document.querySelectorAll('.options');
+        const totalQuestions = questionLists.length;
 
         // Handle option selection
         options.forEach(option => {
@@ -1098,7 +1148,10 @@ add_student(1004, "Diana Prince", 12,
         }
 
         // Submit quiz
-        submitBtn.addEventListener('click', function() {
+        submitBtn.addEventListener('click', submitQuiz);
+
+        function submitQuiz() {
+            if (submitBtn.disabled) return;
             if (Object.keys(selectedAnswers).length < totalQuestions) {
                 alert('Please answer all questions before submitting!');
                 return;
@@ -1107,7 +1160,7 @@ add_student(1004, "Diana Prince", 12,
             let score = 0;
             
             // Check each question
-            document.querySelectorAll('.options').forEach(optionsList => {
+            questionLists.forEach(optionsList => {
                 const questionNum = optionsList.dataset.question;
                 const correctAnswer = optionsList.dataset.correct;
                 const selectedAnswer = selectedAnswers[questionNum];
@@ -1136,7 +1189,7 @@ add_student(1004, "Diana Prince", 12,
             });
 
             // Display score
-            scoreNumber.textContent = `${score}/${totalQuestions}`;
+            finalResult.textContent = `Final score: ${score}/${totalQuestions}`;
             
             let message = '';
             let percentage = (score / totalQuestions) * 100;
@@ -1158,7 +1211,7 @@ add_student(1004, "Diana Prince", 12,
             
             // Scroll to score
             scoreDisplay.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        });
+        }
 
         // Reset quiz
         resetBtn.addEventListener('click', function() {
@@ -1177,6 +1230,7 @@ add_student(1004, "Diana Prince", 12,
             
             // Hide score display
             scoreDisplay.classList.remove('show');
+            finalResult.textContent = '';
             
             // Enable submit button
             submitBtn.disabled = false;
